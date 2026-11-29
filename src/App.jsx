@@ -23,8 +23,8 @@ function App() {
 
 
 
-  let vimeoreel916 = "https://player.vimeo.com/progressive_redirect/playback/1031975691/rendition/1080p/file.mp4?loc=external&log_user=0&signature=5b32785b80e5a817d3ba8aa75713a37e11ea35903d4079e6f8e7892d21bce210"
-  let vimeoreel169 = "https://player.vimeo.com/progressive_redirect/playback/1031592005/rendition/1080p/file.mp4?loc=external&log_user=0&signature=ef290edddb40d37eb796681a5a749dd451c382304155ee7475c3f8f835fda738"
+  let vimeoreel916 = "https://vz-4ed57984-317.b-cdn.net/4f56d099-b80a-475e-9d87-b702da59c448/play_1080p.mp4"
+  let vimeoreel169 = "https://vz-4ed57984-317.b-cdn.net/1ced6082-f097-4cde-9b21-5cf9f3b29764/play_1080p.mp4"
 
   useEffect(() => {
     const handleResize = () => {
@@ -57,7 +57,7 @@ function App() {
       {isDesktop ? (
         <section id="section1">
           <div >
-            <StandingVideo video={"https://player.vimeo.com/progressive_redirect/playback/1036104648/rendition/1080p/file.mp4?loc=external&log_user=0&signature=55665f7ac37707189e6d78d64abe86ff1446b57d3d5b65c65a68d8a4396ff429"} />
+            <StandingVideo video={"https://vz-4ed57984-317.b-cdn.net/f2b1976c-fcdb-41a3-9361-7e897b2ce71d/play_1080p.mp4"} />
           </div>
         </section>
       ) : (<section id="section1">
@@ -69,14 +69,14 @@ function App() {
 
       {isDesktop ? (
         <section id="section3">
-          <LayingVideoWithChoise aspectRatio="1 / 1" video={"https://player.vimeo.com/progressive_redirect/playback/1037217899/rendition/1080p/file.mp4?loc=external&log_user=0&signature=24564b7664b74d0c377e464a40509e8789eb360de279c8841b7e7054c39cfc56"} />
+          <LayingVideoWithChoise aspectRatio="1 / 1" video={"https://vz-4ed57984-317.b-cdn.net/8249219c-8c12-4301-8ae2-cb406e604555/play_1080p.mp4"} />
           <SingleLayingVideo />
-          <LayingVideoWithChoise video={"https://player.vimeo.com/progressive_redirect/playback/894048584/rendition/1080p/file.mp4?loc=external&log_user=0&signature=a6c54192f53b2898169c2c02d51a5ff684afd452404b355975a81e0227ff053d"} />
+          <LayingVideoWithChoise video={"https://vz-4ed57984-317.b-cdn.net/a2a8fb15-2bb6-447e-bd51-f52498f048fd/play_1080p.mp4"} />
         </section>
       ) : (
         <section id="section4">
-          <LayingVideoWithChoise aspectRatio="1 / 1" video={"https://player.vimeo.com/progressive_redirect/playback/1036104648/rendition/1080p/file.mp4?loc=external&log_user=0&signature=55665f7ac37707189e6d78d64abe86ff1446b57d3d5b65c65a68d8a4396ff429"} />
-          <LayingVideoWithChoise aspectRatio="1 / 1" video={"https://player.vimeo.com/progressive_redirect/playback/1037217899/rendition/1080p/file.mp4?loc=external&log_user=0&signature=24564b7664b74d0c377e464a40509e8789eb360de279c8841b7e7054c39cfc56"} />
+          <LayingVideoWithChoise aspectRatio="1 / 1" video={"https://vz-4ed57984-317.b-cdn.net/f2b1976c-fcdb-41a3-9361-7e897b2ce71d/play_1080p.mp4"} />
+          <LayingVideoWithChoise aspectRatio="1 / 1" video={"https://vz-4ed57984-317.b-cdn.net/8249219c-8c12-4301-8ae2-cb406e604555/play_1080p.mp4"} />
           <SingleLayingVideo />
 
         </section>
