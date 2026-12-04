@@ -805,3 +805,10 @@ body {
   font-size: 24px;
 }
 .film-play:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+
+/* Mobile film visitors navigate through the menu; keep video controls clear. */
+@media (max-width: 767px) {
+  .navigation_bar--film > a {
+    display: none;
+  }
+}

@@ -21,7 +21,7 @@ export default function NavigationBar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
   return (
-    <div className="navigation_bar">
+    <div className={`navigation_bar${location.pathname === "/film" ? " navigation_bar--film" : ""}`}>
       <Link to="/#section0" aria-label="Home" onClick={() => setOpen(false)}>
         <img className="W" src={logo} alt="Visual Storytelling" />
       </Link>
