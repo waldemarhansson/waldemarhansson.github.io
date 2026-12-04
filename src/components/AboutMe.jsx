@@ -17,13 +17,12 @@ const AboutMe = () => {
         <div className="about-editorial__copy">
           <p>I develop and produce films in close collaboration with my clients, helping define the story, its purpose and the audience it needs to reach. I welcome early involvement, from concept development and storyboarding through to production.</p>
           <p>I can take responsibility for the complete film or contribute at specific stages — including filming, editing, colour grading, sound and graphics. Final delivery is adapted to the formats and platforms each project requires.</p>
-          <p>If you’re planning a film, get in touch to discuss your project and how I can help.</p>
-          <a className="about-editorial__cta" href={`mailto:${email}`}>Let’s talk about your film</a>
+          <p>If you have a film project in mind, get in touch to discuss how I can help.</p>
         </div>
       </section>
       <footer id="contact" className="about-editorial__contact">
         <div><h3>Waldemar Hansson</h3><a href={`mailto:${email}`}>{email}</a><a href="tel:+46707313741">+46 707 31 37 41</a></div>
-        <div><h3>Stockholm</h3><address>Karlbergsvägen 69a<br />113 35 Stockholm</address></div>
+        <address>Karlbergsvägen 69a<br />113 35 Stockholm</address>
         <a className="about-editorial__social" href="https://www.instagram.com/waldemarhansson/">Instagram</a>
       </footer>
     </div>
