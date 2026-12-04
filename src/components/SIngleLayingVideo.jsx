@@ -1,38 +1,11 @@
 import BackgroundVideo from './BackgroundVideo';
-import ellineaVideo from "../assets/ELLINEA SHORT_03.mp4"
-import { createClient } from 'contentful';
-import { useEffect, useState } from "react";
 
+const ellineaVideo = 'https://vz-4ed57984-317.b-cdn.net/e0af7a55-a172-48b8-9715-8b5ab51dc044/play_1080p.mp4';
 
-const SingleLayingVideo = () => {
+const SingleLayingVideo = () => (
+  <div className="laying-photogallery">
+    <BackgroundVideo src={ellineaVideo} />
+  </div>
+);
 
-  const [vimeoVideo, setVimeoVideo] = useState('');
-
-  const client = createClient({
-    space: '7rhrqfmhk57q',
-    environment: 'master',
-    accessToken: 'wW8KI7bfGHi8fqt42MIhrPUchY_c3Om3ZUqorMdaUiA'
-  })
-  useEffect(() => {
-    client.getEntry('28D1StFNjU2CbqQhDK5VHR')
-      .then((entry) => {
-
-        setVimeoVideo(entry.fields.vimeoUrl)
-
-      })
-      .catch(console.error)
-  }, [])
-
-  return (
-
-    <div className="laying-photogallery">
-
-      <BackgroundVideo  loop muted playsInline src={vimeoVideo}></BackgroundVideo>
-
-
-
-    </div>
-  )
-}
-
-export default SingleLayingVideo
+export default SingleLayingVideo;
