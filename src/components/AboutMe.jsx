@@ -1,53 +1,32 @@
-import studiophoto from "../assets/Stills/recentStills/studio.jpg"
+import './AboutMe.css'
 
 const AboutMe = () => {
-  const email = "waldemar@visualstorytelling.se"
-  const openMailProgram = () => {
-    // You can use a mailto link to open the user's default mail program
-    window.location.href = `mailto:${email}`;
-  };
+  const email = 'waldemar@visualstorytelling.se'
   return (
-    <div className="about-me-wrapper">
-
-
-      <section>
-        <div className="text-about-me">
-          <h1 className="title-text">I’m Waldemar Hansson, a filmmaker and photographer</h1>
-          <div className="bread_text">
-            My background in fashion, sports and commercial photography has shaped the way I see and tell stories. Today, I bring that experience into documentary filmmaking, with a focus on authentic stories, real people and genuine moments.
-            <br />
-            <br />
-            I work across documentary, commercial film and photography — from short-form films to larger productions.
-            <br />
-            <br />
-            Services include film production, photography, concept development and post-production.
-            <br />
-            <br />
-            <div id="contact" className="emailWrapper">
-              <div className="email"> <b>Waldemar Hansson</b> <br /> +46 707 31 37 41 <br />   <a href={`mailto:${email}`} onClick={openMailProgram} className="email">
-                {email}
-              </a></div>
-              <div className="email"> <b>Adress</b> <br /> Karlbergsvägen 69a <br /> 113 35 Stockholm</div>
-              <div className="social-media-wrapper">
-                <a href="https://www.instagram.com/waldemarhansson/">
-                  <i className="fab fa-instagram"></i>
-                  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
-                </a>
-
-              </div>
-            </div>
-
-          </div>
-
+    <div className="about-editorial">
+      <section className="about-editorial__section" aria-labelledby="about-heading">
+        <h2 id="about-heading">About me</h2>
+        <div className="about-editorial__copy">
+          <p className="about-editorial__intro">I’m Waldemar, a filmmaker and photographer based in Stockholm. Making films gives me a reason to ask questions, meet people and enter worlds I know little about.</p>
+          <p>My background is in fashion, sports and commercial photography. Over time, I’ve become increasingly drawn to people’s experiences, choices and ways of seeing the world. Today, I explore those stories through documentary filmmaking, interviews and dramatised scenes.</p>
+          <p>I want to stay open and curious, and be present for the moments I couldn’t have planned. That openness has shaped both my life and my work as a photographer and director.</p>
         </div>
-
-        <br />
-
-
       </section>
-
+      <section className="about-editorial__section about-editorial__story" aria-labelledby="story-heading">
+        <h2 id="story-heading">What’s your story?</h2>
+        <div className="about-editorial__copy">
+          <p>I develop and produce films in close collaboration with my clients, helping define the story, its purpose and the audience it needs to reach. I welcome early involvement, from concept development and storyboarding through to production.</p>
+          <p>I can take responsibility for the complete film or contribute at specific stages — including filming, editing, colour grading, sound and graphics. Final delivery is adapted to the formats and platforms each project requires.</p>
+          <p>If you’re planning a film, get in touch to discuss your project and how I can help.</p>
+          <a className="about-editorial__cta" href={`mailto:${email}`}>Let’s talk about your film</a>
+        </div>
+      </section>
+      <footer id="contact" className="about-editorial__contact">
+        <div><h3>Waldemar Hansson</h3><a href={`mailto:${email}`}>{email}</a><a href="tel:+46707313741">+46 707 31 37 41</a></div>
+        <div><h3>Stockholm</h3><address>Karlbergsvägen 69a<br />113 35 Stockholm</address></div>
+        <a className="about-editorial__social" href="https://www.instagram.com/waldemarhansson/">Instagram</a>
+      </footer>
     </div>
   )
 }
-
-export default AboutMe;
+export default AboutMe
