@@ -25,19 +25,12 @@
 .about-editorial__copy { max-width: 640px; min-width: 0; }
 .about-editorial__copy p {
   margin: 0 0 1.5em;
-  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.75;
   color: var(--about-muted);
 }
 .about-editorial__copy p:last-of-type { margin-bottom: 0; }
-.about-editorial__copy .about-editorial__intro {
-  color: var(--about-ink);
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-  line-height: 1.5;
-  letter-spacing: -.018em;
-  margin-bottom: 1.5em;
-}
 .about-editorial__story {
   border-top: 1px solid #ffffff29;
   margin-top: clamp(64px, 8vw, 112px);
@@ -50,7 +43,7 @@
   min-height: 48px;
   margin-top: 32px;
   padding: 8px 0;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
