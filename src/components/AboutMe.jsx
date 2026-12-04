@@ -23,7 +23,7 @@ const AboutMe = () => {
       <footer id="contact" className="about-editorial__contact">
         <div><h3>Waldemar Hansson</h3><a href={`mailto:${email}`}>{email}</a><a href="tel:+46707313741">+46 707 31 37 41</a></div>
         <address>Karlbergsvägen 69a<br />113 35 Stockholm</address>
-        <a className="about-editorial__social" href="https://www.instagram.com/waldemarhansson/">Instagram</a>
+        <a className="about-editorial__social" href="https://www.instagram.com/waldemarhansson/" aria-label="Waldemar Hansson on Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" /></svg></a>
       </footer>
     </div>
   )
