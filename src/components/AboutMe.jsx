@@ -1,7 +1,7 @@
 import './AboutMe.css'
 
 const AboutMe = () => {
-  const email = 'waldemar@visualstorytelling.se'
+  const email = 'info@waldemarhansson.com'
   return (
     <div className="about-editorial">
       <section className="about-editorial__section" aria-labelledby="about-heading">

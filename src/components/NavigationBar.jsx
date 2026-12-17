@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Overlay from "./Overlay";
 import hamburgermenu from "../assets/main-menu.png";
-import logo from "../assets/gralogga.svg";
 
 export default function NavigationBar() {
   const [open, setOpen] = useState(false);
@@ -23,7 +22,10 @@ export default function NavigationBar() {
   return (
     <div className={`navigation_bar${location.pathname === "/film" ? " navigation_bar--film" : ""}`}>
       <Link to="/#section0" aria-label="Home" onClick={() => setOpen(false)}>
-        <img className="W" src={logo} alt="Visual Storytelling" />
+        <div className="signature">
+          <h1>Waldemar Hansson</h1>
+          <span>Filmmaker &amp; Photographer</span>
+        </div>
       </Link>
       <button ref={buttonRef} className="menu-toggle" type="button"
         aria-expanded={open} aria-controls="site-menu"
