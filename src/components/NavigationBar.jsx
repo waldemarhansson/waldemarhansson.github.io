@@ -7,7 +7,6 @@ export default function NavigationBar() {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef(null);
   const location = useLocation();
-  const portfolioSignature = ["/film", "/stills"].includes(location.pathname.replace(/\/$/, ""));
   useEffect(() => { setOpen(false); }, [location]);
   useEffect(() => {
     if (!open) return;
@@ -23,9 +22,9 @@ export default function NavigationBar() {
   return (
     <div className={`navigation_bar${location.pathname.replace(/\/$/, "") === "/film" ? " navigation_bar--film" : ""}`}>
       <Link reloadDocument={location.pathname !== "/"} to="/#section0" aria-label="Home" onClick={() => setOpen(false)}>
-        <div className={portfolioSignature ? "signature signature--editorial" : "signature"}>
+        <div className="signature signature--editorial">
           <h1>Waldemar Hansson</h1>
-          <span>{portfolioSignature ? "FILMMAKER" : "Filmmaker & Photographer"}</span>
+          <span>FILMMAKER</span>
         </div>
       </Link>
       <button ref={buttonRef} className="menu-toggle" type="button"
