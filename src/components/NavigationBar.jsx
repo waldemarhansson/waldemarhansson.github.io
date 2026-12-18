@@ -20,8 +20,8 @@ export default function NavigationBar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
   return (
-    <div className={`navigation_bar${location.pathname === "/film" ? " navigation_bar--film" : ""}`}>
-      <Link to="/#section0" aria-label="Home" onClick={() => setOpen(false)}>
+    <div className={`navigation_bar${location.pathname.replace(/\/$/, "") === "/film" ? " navigation_bar--film" : ""}`}>
+      <Link reloadDocument={location.pathname !== "/"} to="/#section0" aria-label="Home" onClick={() => setOpen(false)}>
         <div className="signature">
           <h1>Waldemar Hansson</h1>
           <span>Filmmaker &amp; Photographer</span>

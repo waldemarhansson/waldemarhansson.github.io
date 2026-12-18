@@ -2,11 +2,11 @@
   "name": "visualstorytelling",
   "private": true,
   "version": "0.0.0",
-  "homepage": "visualstorytelling.se",
+  "homepage": "https://waldemarhansson.com",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node build-pages.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"

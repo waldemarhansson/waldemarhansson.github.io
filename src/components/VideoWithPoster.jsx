@@ -14,7 +14,7 @@ const VideoWithPoster = ({ poster, videoSrc, videoText, text2 }) => {
     };
     return (
         <div className="video-with-poster">
-            <video ref={videoRef} preload="none" playsInline
+            <video aria-label={[videoText, text2].filter(Boolean).join(' ').replaceAll('///', '').trim()} ref={videoRef} preload="none" playsInline
                 controls={started} poster={poster} />
             {!started && <>
                 <div className="text-overlay"><p>{videoText}<br />{text2}</p></div>

@@ -207,59 +207,51 @@ const imageDimensions = new Map([
 const StillsGallery = () => {
 
     const images = [
-        waldemarhansson57,
-        waldemarhansson30,
-        waldemarhansson59,
-        waldemarhansson09,
-        waldemarhansson64,
-        waldemarhansson18,
-        waldemarhansson48,
-        waldemarhansson65,
-        shortwaldemarhansson29,
-        waldemarhansson60,
-        waldemarhansson49,
-        waldemarhansson62,
-        waldemarhansson61,
-        waldemarhansson31,
-        shortwaldemarhansson28,
-        shortwaldemarhansson38,
-
-
-
-        shortwaldemarhansson26,
-        waldemarhansson42,
-        waldemarhansson56,
-        waldemarhansson63,
-        waldemarhansson34,
-        waldemarhansson55,
-        waldemarhansson54,
-        waldemarhansson13,
-        waldemarhansson40,
-        waldemarhansson14,
-        waldemarhansson36,
-        waldemarhansson53,
-        waldemarhansson47,
-        shortwaldemarhansson50,
-        waldemarhansson20,
-
-        waldemarhansson11,
-        waldemarhansson44,
-        waldemarhansson51,
-        waldemarhansson19,
-        waldemarhansson25,
-        waldemarhansson15,
-        waldemarhansson52,
-        waldemarhansson45,
-        waldemarhansson46,
-        waldemarhansson24,
-        waldemarhansson16,
-        waldemarhansson33,
-        waldemarhansson32,
-        waldemarhansson39,
-
-
-
-
+        [waldemarhansson57, "Runner leaping between rocks at dusk"],
+        [waldemarhansson30, "Black-and-white profile of a woman wearing a headscarf"],
+        [waldemarhansson59, "Stenbeck poster with a seated man in a red tie"],
+        [waldemarhansson09, "Hiker framed by two rock faces against a blue sky"],
+        [waldemarhansson64, "Silver Apple device against a gold geometric background"],
+        [waldemarhansson18, "Woman adjusting her sunglasses in a white belted jacket"],
+        [waldemarhansson48, "Side profile of an athlete in warm evening light"],
+        [waldemarhansson65, "Dark branching patterns across a snow-covered landscape"],
+        [shortwaldemarhansson29, "Silhouette leaning back between curved concrete walls"],
+        [waldemarhansson60, "ARK True Stories poster of an athlete on a rocky trail"],
+        [waldemarhansson49, "Athlete carrying a white towel in a dimly lit interior"],
+        [waldemarhansson62, "ARK True Stories film still of a swimmer facing the water"],
+        [waldemarhansson61, "Athlete silhouetted against the setting sun by the sea"],
+        [waldemarhansson31, "Pink clouds above a mountain ridge at dusk"],
+        [shortwaldemarhansson28, "Overhead view of a figure inside a chalk outline from You"],
+        [shortwaldemarhansson38, "Close-up of a woman in a film strip from Kentaro"],
+        [shortwaldemarhansson26, "Woman overlooking the city skyline at dusk"],
+        [waldemarhansson42, "Runner on a rocky path beside the water"],
+        [waldemarhansson56, "Portrait of a young man in a dark jacket"],
+        [waldemarhansson63, "Silver Apple device among green geometric shapes"],
+        [waldemarhansson34, "Close-up portrait of a woman in an orange jacket"],
+        [waldemarhansson55, "Two models in winter clothing beside a wall"],
+        [waldemarhansson54, "Woman applying lipstick in a mirror"],
+        [waldemarhansson13, "Studio portrait in white sportswear"],
+        [waldemarhansson40, "Runner on a forest trail in the evening light"],
+        [waldemarhansson14, "Four models posing together against a light studio backdrop"],
+        [waldemarhansson36, "Black-and-white close-up of a face framed by a hood"],
+        [waldemarhansson53, "Two women in warm light at night"],
+        [waldemarhansson47, "Athlete running along the shore at sunset"],
+        [shortwaldemarhansson50, "Woman in a flowing dress on a sunlit sand dune"],
+        [waldemarhansson20, "Woman in a long dark coat on a terrace"],
+        [waldemarhansson11, "Woman in a red dress looking back over her shoulder"],
+        [waldemarhansson44, "Athlete looking down at his hands against a dark background"],
+        [waldemarhansson51, "Black-and-white portrait of an athlete on a ridge"],
+        [waldemarhansson19, "Model in a long white dress beneath palm trees"],
+        [waldemarhansson25, "Black-and-white portrait of a swimmer facing the water"],
+        [waldemarhansson15, "Two models in denim with a dark blue bag"],
+        [waldemarhansson52, "Fashion portrait of two people in a brick interior"],
+        [waldemarhansson45, "Black-and-white full-length portrait of an athlete holding weights"],
+        [waldemarhansson46, "Swimmer seen from behind at the water’s edge"],
+        [waldemarhansson24, "Man seated with a newspaper beside a mirror"],
+        [waldemarhansson16, "Athlete in a blue top holding a pole"],
+        [waldemarhansson33, "Woman standing beside a horse in an open field"],
+        [waldemarhansson32, "Woman in a belted dress standing among tall grasses"],
+        [waldemarhansson39, "Runner balancing on a rocky slope above the sea"],
     ]
 
     return (
@@ -269,7 +261,7 @@ const StillsGallery = () => {
 
             <Masonry>
 
-                {images.map((image, i) => (
+                {images.map(([image, alt], i) => (
                     <img
                         key={i}
                         src={image}
@@ -282,7 +274,7 @@ const StillsGallery = () => {
                         style={{
                             width: "100%", height: "auto", display: "block"
                         }}
-                        alt=""></img>
+                        alt={alt}></img>
 
                 ))}
             </Masonry>
