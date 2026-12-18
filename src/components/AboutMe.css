@@ -61,4 +61,5 @@
   .about-editorial h2 { font-size: clamp(2.5rem, 10.5vw, 3.75rem); max-width: 12ch; }
 }
 
-.about-editorial__contact .about-editorial__social { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-top: -2px; }
+.about-editorial__contact .about-editorial__social { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-top: -2px; color: var(--about-muted); }
+.about-editorial__contact .about-editorial__social svg { width: 26px; height: 26px; flex: none; }
