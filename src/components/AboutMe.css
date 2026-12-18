@@ -42,12 +42,12 @@
   margin-top: 40px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
   font-size: .875rem;
-  line-height: 1.2;
+  line-height: 1.4;
   color: var(--about-muted);
 }
-.about-editorial__contact h3 { margin: 0 0 4px; font-size: inherit; font-weight: 500; }
+.about-editorial__contact h3 { margin: 0; font-size: inherit; font-weight: 500; }
 .about-editorial__contact a { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; text-decoration: none; padding-block: 0; }
 .about-editorial__contact a:not(.about-editorial__social) { color: var(--about-muted); }
 .about-editorial__contact a:not(.about-editorial__social):hover { color: #b7d5c9; }
@@ -61,4 +61,4 @@
   .about-editorial h2 { font-size: clamp(2.5rem, 10.5vw, 3.75rem); max-width: 12ch; }
 }
 
-.about-editorial__contact .about-editorial__social { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-top: -8px; }
+.about-editorial__contact .about-editorial__social { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-top: -2px; }
