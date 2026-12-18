@@ -62,4 +62,4 @@
 }
 
 .about-editorial__contact .about-editorial__social { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-top: -2px; color: var(--about-muted); }
-.about-editorial__contact .about-editorial__social svg { width: 26px; height: 26px; flex: none; }
+.about-editorial__contact .about-editorial__social svg { width: 30px; height: 30px; flex: none; }
