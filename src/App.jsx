@@ -1,3 +1,4 @@
+import useVideoQueue from './useVideoQueue'
 import { useState } from 'react'
 import './App.css'
 import FirstVideo from './components/FirstVideo'
@@ -20,6 +21,7 @@ import StandingImage from './components/StandingImage'
 function App() {
 
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
+  const portfolio = useVideoQueue(isDesktop);
 
 
 
@@ -45,7 +47,7 @@ function App() {
 
   return (
 
-    <div className="App">
+    <div className="App" ref={portfolio}>
       <section id='section0'>
 
         <FirstVideo videoSource={videoSource} isDesktop={isDesktop} />

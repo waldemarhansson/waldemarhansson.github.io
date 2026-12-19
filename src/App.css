@@ -837,3 +837,22 @@ body {
   .signature--editorial h1 { font-size: clamp(17px, 4.4vw, 20px); }
   .signature--editorial span { font-size: 7.5px; margin-top: 4px; }
 }
+
+.background-play {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  color: white;
+  background: rgba(0,0,0,.62);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.background-play:focus-visible { outline: 3px solid white; outline-offset: 3px; }

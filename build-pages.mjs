@@ -51,6 +51,7 @@ for (const page of pages) {
     'twitter:card':'summary_large_image', 'twitter:image':photo, 'twitter:image:alt':alt
   }
   const head = [
+    ...(path === '/' ? ['<link rel="preconnect" href="https://vz-4ed57984-317.b-cdn.net">'] : []),
     '<title>'+escape(title)+'</title>',
     '<link rel="canonical" href="'+url+'">',
     ...Object.entries(meta).map(([k,v]) => '<meta '+(k.startsWith('og:')?'property':'name')+'="'+k+'" content="'+escape(v)+'">'),

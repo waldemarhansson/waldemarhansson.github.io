@@ -10,7 +10,7 @@ const FirstVideo = ({ videoSource, isDesktop }) => (
       className="video-element"
       width={isDesktop ? 1920 : 1080}
       height={isDesktop ? 1080 : 1920}
-      preload="metadata"
+      priority
       loop muted  playsInline
       src={videoSource}
     />
