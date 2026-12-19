@@ -13,6 +13,98 @@
 
 <body>
   <div id="root"></div>
+  <script>
+    // Temporary, on-device startup diagnostics. No storage or telemetry.
+    if (location.pathname === '/' && location.search === '?starttest=1') {
+      (() => {
+        const panel = document.createElement('aside')
+        panel.id = 'starttest'
+        panel.lang = 'sv'
+        panel.style.cssText = 'all:initial;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:3vw;width:min(94vw,390px);max-height:70vh;overflow:auto;box-sizing:border-box;padding:16px;border:1px solid #53615b;border-radius:14px;background:#0b1413f5;color:white;font:15px/1.5 system-ui;z-index:2147483647'
+        const close = document.createElement('button')
+        close.textContent = 'Stäng'
+        close.style.cssText = 'all:unset;float:right;cursor:pointer;color:#c6f494;padding:3px 4px 8px 12px'
+        const title = document.createElement('b')
+        title.textContent = 'Starttest · från sidöppning'
+        const out = document.createElement('div')
+        out.style.cssText = 'clear:both;font:14px/1.6 system-ui;font-variant-numeric:tabular-nums'
+        panel.append(close,title,out)
+        document.body.append(panel)
+        const times = {}
+        let video, frameId, startedHidden = document.hidden
+        const format = t => t == null ? '–' : (t/1000).toFixed(2).replace('.',',')+' s'
+        function draw() {
+          const nav = performance.getEntriesByType('navigation')[0]
+          const rows = [
+            ['Sidans första svar', nav?.responseStart || null],
+            ['Videon börjar laddas', times.loadstart],
+            ['Videodata läsbara', times.loadedmetadata],
+            ['Första videobild', video && !video.requestVideoFrameCallback ? 'Stöds ej' : times.frame],
+            ['Uppspelning', times.playing],
+            ['Nästa videobild', times.next]
+          ]
+          const size = video?.videoWidth ? video.videoWidth+' × '+video.videoHeight : ''
+          const status = video?.error ? 'Videofel '+video.error.code :
+            times.next != null || (times.playing != null && !video?.requestVideoFrameCallback) ? 'Klart' :
+            times.playing != null ? 'Spelar' : 'Väntar '+format(performance.now())
+          out.replaceChildren()
+          for (const [label,t] of rows) {
+            const row = document.createElement('div')
+            row.style.cssText = 'display:flex;justify-content:space-between;gap:8px'
+            const value = document.createElement('span')
+            value.textContent = typeof t === 'string' ? t : format(t)
+            row.append(label,value)
+            out.append(row)
+          }
+          const note = document.createElement('div')
+          note.style.cssText = 'margin-top:8px;color:#c6f494'
+          note.textContent = [status,size,startedHidden ? 'Sidan var dold' : ''].filter(Boolean).join(' · ')
+          out.append(note)
+        }
+        const events = ['loadstart','loadedmetadata','playing','error']
+        function record(e) {
+          const v = e.target
+          if (!v.matches?.('.firstVideo video') || (video && video !== v)) return
+          if (!video) {
+            video = v
+            if (v.requestVideoFrameCallback) {
+              let first
+              function frame(now,meta) {
+                if (first == null) {
+                  first = meta.mediaTime
+                  times.frame = now
+                } else if (meta.mediaTime > first) {
+                  times.next = now
+                  draw()
+                  return
+                }
+                frameId = v.requestVideoFrameCallback(frame)
+                draw()
+              }
+              frameId = v.requestVideoFrameCallback(frame)
+            }
+          }
+          times[e.type] ??= performance.now()
+          draw()
+        }
+        function visibility() { if (document.hidden && !times.next) startedHidden = true }
+        for (const event of events) document.addEventListener(event,record,true)
+        document.addEventListener('visibilitychange',visibility)
+        const timer = setInterval(() => {
+          draw()
+          if (times.next || video?.error || performance.now() > 90000) clearInterval(timer)
+        },500)
+        close.onclick = () => {
+          clearInterval(timer)
+          if (frameId != null) video.cancelVideoFrameCallback(frameId)
+          for (const event of events) document.removeEventListener(event,record,true)
+          document.removeEventListener('visibilitychange',visibility)
+          panel.remove()
+        }
+        draw()
+      })()
+    }
+  </script>
   <script type="module" src="/src/main.jsx"></script>
 
 </body>
