@@ -1,7 +1,6 @@
 import useVideoQueue from './useVideoQueue'
 import { useState } from 'react'
 import './App.css'
-import FirstVideo from './components/FirstVideo'
 import { useEffect } from 'react'
 import AboutMe from './components/AboutMe'
 import StandingVideo from './components/StandingVideo'
@@ -25,9 +24,6 @@ function App() {
 
 
 
-  let vimeoreel916 = "https://vz-4ed57984-317.b-cdn.net/4f56d099-b80a-475e-9d87-b702da59c448/play_1080p.mp4"
-  let vimeoreel169 = "https://vz-4ed57984-317.b-cdn.net/1ced6082-f097-4cde-9b21-5cf9f3b29764/play_1080p.mp4"
-
   useEffect(() => {
     const handleResize = () => {
       setIsDesktop(window.innerWidth >= 768);
@@ -43,19 +39,9 @@ function App() {
     };
   }, []);
 
-  const videoSource = isDesktop ? vimeoreel169 : vimeoreel916;
-
   return (
-
     <div className="App" ref={portfolio}>
-      <section id='section0'>
-
-        <FirstVideo videoSource={videoSource} isDesktop={isDesktop} />
-        <StandingImage />
-
-      </section>
-
-
+      <StandingImage />
       {isDesktop ? (
         <section id="section1">
           <div >

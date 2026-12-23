@@ -36,6 +36,13 @@ const pages = [
 ]
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 mkdirSync('dist/share', {recursive:true})
+// Render the reel outside React. The browser selects one source and owns playback.
+const reel = `<section id="section0" class="firstVideo">
+  <video autoplay muted loop playsinline preload="auto" class="video-element" aria-label="Waldemar Hansson showreel">
+    <source media="(max-width: 767.98px)" src="https://vz-4ed57984-317.b-cdn.net/4f56d099-b80a-475e-9d87-b702da59c448/play_1080p.mp4" type="video/mp4">
+    <source src="https://vz-4ed57984-317.b-cdn.net/1ced6082-f097-4cde-9b21-5cf9f3b29764/play_1080p.mp4" type="video/mp4">
+  </video>
+</section>`
 for (const page of pages) {
   const {path, title, description, image, source, alt, type} = page
   const url = origin + path
@@ -66,7 +73,7 @@ for (const page of pages) {
   if (!template.includes('<div id="root"></div>') || !template.includes('<title>')) throw Error('Check HTML template')
   mkdirSync('dist'+path, {recursive:true})
   writeFileSync('dist'+path+'index.html', template.replace(/<title>.*?<\/title>/,head)
-    .replace('<div id="root"></div>', '<div id="root">'+fallback+'</div>'))
+    .replace('<div id="root"></div>', (path === '/' ? reel : '')+'<div id="root">'+fallback+'</div>'))
 }
 writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
 writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(({path})=>'  <url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>\n')

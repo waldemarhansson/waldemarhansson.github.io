@@ -11,6 +11,9 @@ export default function useVideoQueue(layout) {
   const container = useRef(null);
   useEffect(() => {
     const videos = Array.from(container.current.querySelectorAll('video[data-clip]'));
+    // Observe the native reel only to defer speculative loads. Never pause or detach it.
+    const reel = document.querySelector('#section0 video');
+    const observedVideos = reel ? [reel, ...videos] : videos;
     const visible = new Set();
     const events = ['loadedmetadata', 'progress', 'suspend', 'canplaythrough', 'error'];
     let start = 0;
@@ -38,7 +41,7 @@ export default function useVideoQueue(layout) {
         else visible.delete(entry.target);
       }
       if (visible.size) {
-        start = videos.findIndex(video => visible.has(video));
+        start = Math.max(0, videos.findIndex(video => visible.has(video)));
         // A pause alone does not stop a pending network request. Preserve
         // completed clips, but release unfinished downloads outside the view.
         if ([...visible].some(video => !buffered(video) && !video.error)) {
@@ -52,14 +55,14 @@ export default function useVideoQueue(layout) {
       }
       advance();
     });
-    for (const video of videos) {
+    for (const video of observedVideos) {
       observer.observe(video);
       for (const event of events) video.addEventListener(event, advance);
     }
     document.addEventListener('visibilitychange', advance);
     return () => {
       observer.disconnect();
-      for (const video of videos) {
+      for (const video of observedVideos) {
         for (const event of events) video.removeEventListener(event, advance);
       }
       document.removeEventListener('visibilitychange', advance);

@@ -15,7 +15,7 @@
   <div id="root"></div>
   <script>
     // Temporary, on-device startup diagnostics. No storage or telemetry.
-    if (location.pathname === '/' && location.search === '?starttest=1') {
+    if (location.pathname === '/' && new URLSearchParams(location.search).get('starttest') === '1') {
       (() => {
         const panel = document.createElement('aside')
         panel.id = 'starttest'
@@ -25,80 +25,89 @@
         close.textContent = 'Stäng'
         close.style.cssText = 'all:unset;float:right;cursor:pointer;color:#c6f494;padding:3px 4px 8px 12px'
         const title = document.createElement('b')
-        title.textContent = 'Starttest · från sidöppning'
+        title.textContent = 'F · Direktstart på startsidan'
         const out = document.createElement('div')
         out.style.cssText = 'clear:both;font:14px/1.6 system-ui;font-variant-numeric:tabular-nums'
         panel.append(close,title,out)
         document.body.append(panel)
-        const times = {}
-        let video, frameId, startedHidden = document.hidden
-        const format = t => t == null ? '–' : (t/1000).toFixed(2).replace('.',',')+' s'
-        function draw() {
-          const nav = performance.getEntriesByType('navigation')[0]
-          const rows = [
-            ['Sidans första svar', nav?.responseStart || null],
-            ['Videon börjar laddas', times.loadstart],
-            ['Videodata läsbara', times.loadedmetadata],
-            ['Första videobild', video && !video.requestVideoFrameCallback ? 'Stöds ej' : times.frame],
-            ['Uppspelning', times.playing],
-            ['Nästa videobild', times.next]
-          ]
-          const size = video?.videoWidth ? video.videoWidth+' × '+video.videoHeight : ''
-          const status = video?.error ? 'Videofel '+video.error.code :
-            times.next != null || (times.playing != null && !video?.requestVideoFrameCallback) ? 'Klart' :
-            times.playing != null ? 'Spelar' : 'Väntar '+format(performance.now())
-          out.replaceChildren()
-          for (const [label,t] of rows) {
-            const row = document.createElement('div')
-            row.style.cssText = 'display:flex;justify-content:space-between;gap:8px'
-            const value = document.createElement('span')
-            value.textContent = typeof t === 'string' ? t : format(t)
-            row.append(label,value)
-            out.append(row)
-          }
-          const note = document.createElement('div')
-          note.style.cssText = 'margin-top:8px;color:#c6f494'
-          note.textContent = [status,size,startedHidden ? 'Sidan var dold' : ''].filter(Boolean).join(' · ')
-          out.append(note)
-        }
-        const events = ['loadstart','loadedmetadata','playing','error']
-        function record(e) {
-          const v = e.target
-          if (!v.matches?.('.firstVideo video') || (video && video !== v)) return
-          if (!video) {
-            video = v
-            if (v.requestVideoFrameCallback) {
-              let first
-              function frame(now,meta) {
-                if (first == null) {
-                  first = meta.mediaTime
-                  times.frame = now
-                } else if (meta.mediaTime > first) {
-                  times.next = now
-                  draw()
-                  return
-                }
-                frameId = v.requestVideoFrameCallback(frame)
-                draw()
-              }
-              frameId = v.requestVideoFrameCallback(frame)
+        let v, id, first, last, media, count=0, run=0, best=0, pauses=0, waits=0, stalls=0, interruptions=0
+        let hidden=document.hidden?1:0, state='väntar', visible=false, reason='', timing=''
+        const fmt=x=>x==null?'–':(x/1000).toFixed(2).replace('.',',')+' s'
+        function reset(){run=0;last=media=undefined}
+        function frame(now,m){
+          if(!document.hidden && visible){
+            if(last!=null && (now-last>500 || m.mediaTime-media>0.5)){interruptions++;reset()}
+            if(last==null || m.mediaTime!==media){
+              first??=now
+              if(media!=null && m.mediaTime>media)run+=m.mediaTime-media
+              best=Math.max(best,run)
+              last=now; media=m.mediaTime; count++
             }
           }
-          times[e.type] ??= performance.now()
+          id=v.requestVideoFrameCallback(frame)
+        }
+        const observer=new IntersectionObserver(entries=>{
+          visible=entries.at(-1).isIntersecting
+          if(!visible)reset()
+        })
+        function attach(el){
+          if(v===el)return
+          if(v){observer.unobserve(v);if(id!=null)v.cancelVideoFrameCallback(id)}
+          v=el;reset();visible=false;best=count=0;first=undefined
+          observer.observe(v)
+          if(v.requestVideoFrameCallback)id=v.requestVideoFrameCallback(frame)
+        }
+        function change(){
+          if(document.hidden){hidden++;reset()}
           draw()
         }
-        function visibility() { if (document.hidden && !times.next) startedHidden = true }
-        for (const event of events) document.addEventListener(event,record,true)
-        document.addEventListener('visibilitychange',visibility)
-        const timer = setInterval(() => {
+        function record(e){
+          if(!e.target.matches?.('.firstVideo video'))return
+          attach(e.target)
+          state=e.type
+          if(e.type==='pause'){pauses++;reason=v.dataset.stop||'okänd';reset()}
+          if(e.type==='waiting')waits++
+          if(e.type==='stalled')stalls++
+          if(e.type==='playing')timing=fmt(performance.now())
           draw()
-          if (times.next || video?.error || performance.now() > 90000) clearInterval(timer)
-        },500)
-        close.onclick = () => {
-          clearInterval(timer)
-          if (frameId != null) video.cancelVideoFrameCallback(frameId)
-          for (const event of events) document.removeEventListener(event,record,true)
-          document.removeEventListener('visibilitychange',visibility)
+        }
+        const events=['loadstart','loadedmetadata','playing','waiting','pause','error','stalled','emptied']
+        function draw(){
+          const now=performance.now()
+          if(!v){out.textContent='Väntar på spelaren · '+fmt(now);return}
+          const t=v.currentTime
+          let b=0
+          for(let i=0;i<v.buffered.length;i++)if(v.buffered.start(i)<=t && t<=v.buffered.end(i))b=v.buffered.end(i)-t
+          const status=document.hidden?'Sidan dold':!visible?'Utanför bild':v.error?'Videofel '+v.error.code:v.dataset.playError||(
+            v.paused?'Pausad':!v.requestVideoFrameCallback?'Bildmätning saknas':last==null?'Väntar på bild':now-last>500?'Inga nya bildrutor':'Bildrutor kommer')
+          const rows=[
+            ['Sedan öppning',fmt(now)],['Första rapporterade bild',fmt(first)],
+            ['Filmens tid',fmt(t*1000)],['Bildrutor i synligt läge',count],
+            ['Längsta följd¹',fmt(best*1000)],['Buffert framför',fmt(b*1000)],
+            ['Senaste händelse',state],['Paus / väntan / nätstopp',[pauses,waits,stalls].join(' / ')],
+            ['Dold / bildavbrott',hidden+' / '+interruptions]]
+          if(reason)rows.push(['Senaste paus',reason])
+          out.replaceChildren()
+          for(const [name,value] of rows){
+            const row=document.createElement('div')
+            row.style.cssText='display:flex;justify-content:space-between;gap:8px'
+            const span=document.createElement('span');span.textContent=value
+            row.append(name,span);out.append(row)
+          }
+          const note=document.createElement('div')
+          note.style.cssText='color:#c6f494;margin-top:5px'
+          note.textContent=status+' · '+v.videoWidth+' × '+v.videoHeight
+          out.append(note,'¹ Utan bildpaus över 0,5 s')
+        }
+        const initial=document.querySelector('.firstVideo video');if(initial)attach(initial)
+        for(const e of events)document.addEventListener(e,record,true)
+        document.addEventListener('visibilitychange',change)
+        const timer=setInterval(()=>{const el=document.querySelector('.firstVideo video');if(el)attach(el);draw()},300)
+        close.onclick=()=>{
+          clearInterval(timer);observer.disconnect()
+          if(id!=null)v.cancelVideoFrameCallback(id)
+          for(const e of events)document.removeEventListener(e,record,true)
+          document.removeEventListener('visibilitychange',change)
           panel.remove()
         }
         draw()

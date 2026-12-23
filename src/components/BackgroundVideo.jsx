@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function BackgroundVideo({ src, priority = false, ...props }) {
   const ref = useRef(null);
-  const [manual, setManual] = useState(false);
+
 
   function start(video) {
     video.muted = true;
     if (video.error) video.load();
     video.play().catch(error => {
       // Scrolling away or switching tabs can cancel a pending play().
-      if (video === ref.current && error.name !== 'AbortError') setManual(true);
+      console.info("play rejected",error.name);
     });
   }
 
@@ -47,13 +47,6 @@ export default function BackgroundVideo({ src, priority = false, ...props }) {
   return <>
     <video {...props} ref={ref} data-clip={src} src={priority ? src : undefined}
       preload="auto" muted loop playsInline
-      onPlaying={() => setManual(false)} onError={() => setManual(true)} />
-    {manual && <button className="background-play" type="button"
-      aria-label={priority ? 'Play showreel' : 'Play video'}
-      onClick={() => start(ref.current)}>
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
-        <path fill="currentColor" d="M7 3v18l15-9z" />
-      </svg>
-    </button>}
+      onError={e => console.info("media error",e.target.error?.code)} />
   </>;
 }
